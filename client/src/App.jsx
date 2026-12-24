@@ -919,7 +919,7 @@ function AdminList({ type }) {
           </thead>
           <tbody>
             {rows.map((x) => (
-              <tr key={x._id}>
+              <tr key={x.id}>
                 <td>
                   {x.name || x.title || x.propertyId?.title || "Visit request"}
                 </td>
@@ -937,13 +937,13 @@ function AdminList({ type }) {
                     <>
                       <button
                         className="approve"
-                        onClick={() => verify(x._id, "approved")}
+                        onClick={() => verify(x.id, "approved")}
                       >
                         Approve
                       </button>{" "}
                       <button
                         className="reject"
-                        onClick={() => verify(x._id, "rejected")}
+                        onClick={() => verify(x.id, "rejected")}
                       >
                         Reject
                       </button>
@@ -992,7 +992,7 @@ function DataList({ type }) {
           </thead>
           <tbody>
             {rows.map((x) => (
-              <tr key={x._id}>
+              <tr key={x.id}>
                 <td>{x.title || x.propertyId?.title || "Saved property"}</td>
                 <td>{x.city || x.propertyId?.city || x.ownerId?.name || ""}</td>
                 <td>{x.status || "Saved"}</td>
@@ -1001,7 +1001,7 @@ function DataList({ type }) {
                     <button
                       className="text-link"
                       onClick={async () => {
-                        await api.delete("/wishlist/" + x._id);
+                        await api.delete("/wishlist/" + x.id);
                         load();
                       }}
                     >
@@ -1010,7 +1010,7 @@ function DataList({ type }) {
                   ) : type === "bookings" && x.status === "pending" ? (
                     <button
                       className="text-link"
-                      onClick={() => update(x._id, "cancelled")}
+                      onClick={() => update(x.id, "cancelled")}
                     >
                       Cancel
                     </button>
@@ -1052,7 +1052,7 @@ function EnquiriesOwner() {
           </thead>
           <tbody>
             {rows.map((e) => (
-              <tr key={e.id}>
+              <tr key={e._id}>
                 <td>{e.tenantId?.name}</td>
                 <td>{e.propertyId?.title}</td>
                 <td>{e.message}</td>
@@ -1060,13 +1060,13 @@ function EnquiriesOwner() {
                 <td>
                   <button
                     className="approve"
-                    onClick={() => set(e.id, "accepted")}
+                    onClick={() => set(e._id, "accepted")}
                   >
                     Accept
                   </button>{" "}
                   <button
                     className="reject"
-                    onClick={() => set(e.id, "rejected")}
+                    onClick={() => set(e._id, "rejected")}
                   >
                     Reject
                   </button>
@@ -1105,7 +1105,7 @@ function OwnerBookings() {
           </thead>
           <tbody>
             {rows.map((b) => (
-              <tr key={b.id}>
+              <tr key={b._id}>
                 <td>{b.tenantId?.name}</td>
                 <td>{b.propertyId?.title}</td>
                 <td>{new Date(b.visitDate).toLocaleDateString()}</td>
@@ -1113,13 +1113,13 @@ function OwnerBookings() {
                 <td>
                   <button
                     className="approve"
-                    onClick={() => set(b.id, "approved")}
+                    onClick={() => set(b._id, "approved")}
                   >
                     Approve
                   </button>{" "}
                   <button
                     className="reject"
-                    onClick={() => set(b.id, "rejected")}
+                    onClick={() => set(b._id, "rejected")}
                   >
                     Reject
                   </button>
